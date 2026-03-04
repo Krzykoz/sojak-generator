@@ -1,0 +1,67 @@
+# Training configuration for the Soyjak Generator GAN
+# All paths are relative to the project root.
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Data
+# ──────────────────────────────────────────────────────────────────────────────
+
+# Root directory that must contain train/ and val/ sub-directories, each with
+# photos/ and sojaks/ sub-directories (see data/README.md).
+data_root: data
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Output
+# ──────────────────────────────────────────────────────────────────────────────
+
+# Directory where checkpoints and sample images will be written.
+output_dir: output
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Model
+# ──────────────────────────────────────────────────────────────────────────────
+
+# Input/output image resolution (height = width).
+image_size: 256
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Training
+# ──────────────────────────────────────────────────────────────────────────────
+
+# Mini-batch size.  Reduce to 1 if you run out of GPU memory.
+batch_size: 4
+
+# Total number of training epochs.
+num_epochs: 200
+
+# Learning rate for both generator and discriminator optimizers.
+learning_rate: 0.0002
+
+# Adam β₁ parameter (momentum).
+beta1: 0.5
+
+# Adam β₂ parameter (second-moment).
+beta2: 0.999
+
+# Weight of the L1 reconstruction loss relative to the adversarial loss.
+# Higher values produce sharper, more faithful results but less stylisation.
+lambda_l1: 100.0
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Logging / saving
+# ──────────────────────────────────────────────────────────────────────────────
+
+# Save a checkpoint every N epochs.
+save_every: 10
+
+# Write sample images every N epochs.
+sample_every: 5
+
+# Number of DataLoader worker processes.
+num_workers: 4
+
+# Compute device: "auto" selects CUDA if available, otherwise CPU.
+# Set to "cpu" or "cuda" to override.
+device: auto
+
+# Path to a checkpoint .pt file to resume training from, or null to start fresh.
+resume_checkpoint: null
