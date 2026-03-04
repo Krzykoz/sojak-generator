@@ -1,3 +1,8 @@
+# Training data and model output (large binary files)
+data/train/
+data/val/
+output/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
